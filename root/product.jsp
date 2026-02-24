@@ -19,8 +19,8 @@
 	var q = document.getElementById('quantity');
 	if (q != null) {
 		var val = ++q.value;
-		if (val > 12) {
-			val = 12;
+		if (val > 1200) {
+			val = 1200;
 		}
 		q.value = val;
 	}

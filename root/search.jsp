@@ -15,7 +15,7 @@ if (request.getMethod().equals("GET") && query != null){
         }
     
 %>
-<b>You searched for:</b> <%= query %><br/><br/>
+<b>You searched for:</b> <%= StringEscapeUtils.escapeHtml4(query) %><br/><br/>
 <%    
     Statement stmt = conn.createStatement();
 	ResultSet rs = null;
