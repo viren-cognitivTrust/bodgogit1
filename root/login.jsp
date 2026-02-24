@@ -1,4 +1,5 @@
 <%@ page import="java.sql.*" %>
+<%@page import="org.apache.commons.lang3.StringEscapeUtils"%>
 
 <%@ include file="/dbconnection.jspf" %>
 
@@ -9,10 +10,12 @@ String password = (String) request.getParameter("password");
 String debug = "Clear";
 
 if (request.getMethod().equals("POST") && username != null) {
-	Statement stmt = conn.createStatement();
+	PreparedStatement stmt = conn.prepareStatement("SELECT * FROM Users WHERE (name = ? AND password = ?)");
+	stmt.setString(1, username);
+	stmt.setString(2, password);
 	ResultSet rs = null;
 	try {
-		rs = stmt.executeQuery("SELECT * FROM Users WHERE (name = '" + username + "' AND password = '" + password + "')");
+		rs = stmt.executeQuery();
 		if (rs.next()) {
 			loggedIn = true;
 			debug="Logged in";
@@ -88,7 +91,7 @@ if (request.getMethod().equals("POST") && username != null) {
 				stmt.close();
 			}
 		}
-		out.println("<br/>You have logged in successfully: " + username);
+		out.println("<br/>You have logged in successfully: " + StringEscapeUtils.escapeHtml4(username));
 		return;
 
 	} else {
