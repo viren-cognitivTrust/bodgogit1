@@ -1,4 +1,5 @@
 <%@ page import="java.sql.*" %>
+<%@page import="org.apache.commons.lang3.StringEscapeUtils"%>
 
 <%@ include file="/dbconnection.jspf" %>
 
@@ -23,11 +24,18 @@ if (request.getMethod().equals("POST") && username != null) {
 		result = "You must supply a password of at least 5 characters.";
 
 	} else if (password1.equals(password2)) {
-		Statement stmt = conn.createStatement();
+		PreparedStatement stmt = null;
 		ResultSet rs = null;
 		try {
-			stmt.executeQuery("INSERT INTO Users (name, type, password) VALUES ('" + username + "', 'USER', '" + password1 + "')");
-			rs = stmt.executeQuery("SELECT * FROM Users WHERE (name = '" + username + "' AND password = '" + password1 + "')");
+			stmt = conn.prepareStatement("INSERT INTO Users (name, type, password) VALUES (?, 'USER', ?)");
+			stmt.setString(1, username);
+			stmt.setString(2, password1);
+			stmt.execute();
+			stmt.close();
+			stmt = conn.prepareStatement("SELECT * FROM Users WHERE (name = ? AND password = ?)");
+			stmt.setString(1, username);
+			stmt.setString(2, password1);
+			rs = stmt.executeQuery();
 			rs.next();
 			userid =  "" + rs.getInt("userid"); 
 

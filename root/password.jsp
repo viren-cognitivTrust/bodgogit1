@@ -18,10 +18,12 @@ if (password1 != null && password1.length() > 0) {
 	}  else if (password1 == null || password1.length() < 5) {
 		failresult = "You must supply a password of at least 5 characters.";
 	} else {
-		Statement stmt = conn.createStatement();
+		PreparedStatement stmt = conn.prepareStatement("UPDATE Users SET password = ? WHERE name = ?");
 		ResultSet rs = null;
 		try {
-			stmt.executeQuery("UPDATE Users set password= '" + password1 + "' where name = '" + username + "'");
+			stmt.setString(1, password1);
+			stmt.setString(2, username);
+			stmt.execute();
 			
 			okresult = "Your password has been changed";
 

@@ -13,7 +13,7 @@ String comments = (String) request.getParameter("comments");
 if (request.getMethod().equals("POST") && comments != null) {
 
 	anticsrf = request.getParameter("anticsrf");
-	if (anticsrf != null && anticsrf.equals(request.getSession().getAttribute("anticsrf"))) {
+	if (anticsrf.equals(request.getSession().getAttribute("anticsrf"))) {
 
 		// Strip script tags, because that will make everything alright...
 		comments = comments.replace("<script>", "");
